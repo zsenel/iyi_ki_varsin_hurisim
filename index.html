@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Canım Hurişim! 💖🎂</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Pacifico & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        cursive: ['Pacifico', 'cursive'],
+                        handwriting: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        pinky: {
+                            50: '#fff0f6',
+                            100: '#ffdeeb',
+                            200: '#fcc2d7',
+                            300: '#faa2c1',
+                            400: '#f783ac',
+                            500: '#f06595',
+                            600: '#e64980',
+                            700: '#d6336c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 45%, #f8f0fc 100%);
+            overflow-x: hidden;
+            color: #6b2146;
+        }
+
+        /* Floating Hearts Background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0.55;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Polaroid Frame Effect */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 16px 16px 42px 16px;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(240, 101, 149, 0.25), 0 0 0 4px #ffdeeb;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .polaroid-card:hover {
+            transform: rotate(-1.5deg) scale(1.02);
+        }
+
+        /* Washi Tape Decoration */
+        .washi-tape {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 120px;
+            height: 30px;
+            background: rgba(250, 162, 193, 0.75);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255,255,255,0.7);
+            border-right: 2px dashed rgba(255,255,255,0.7);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            z-index: 10;
+        }
+
+        /* Candle Flame Animation */
+        .flame {
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(ellipse at bottom, #fff3bf 10%, #fcc419 50%, #ff6b6b 95%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ffd43b, 0 0 25px #ff922b;
+            animation: flicker 0.6s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .flame.out {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1.1) rotate(3deg); }
+        }
+
+        /* Smoke Puff */
+        .smoke {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(200, 200, 210, 0.7);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke.puff {
+            animation: smokeRise 1.2s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.5); }
+            100% { opacity: 0; transform: translate(-30%, -35px) scale(2.2); }
+        }
+
+        /* Envelope Animation */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Custom Glass Cards */
+        .glass-pink {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            border: 2px solid #ffdeeb;
+            box-shadow: 0 12px 32px rgba(230, 73, 128, 0.12);
+        }
+
+        /* Cute Bounce */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-gentle-bounce {
+            animation: gentleBounce 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-pinky-300 selection:text-white">
+
+    <!-- Arka Plan Uçuşan Kalpler & Yıldızlar -->
+    <div id="floating-bg" class="floating-bg"></div>
+
+    <!-- Üst Sabit Müzik & Kutlama Çubuğu -->
+    <nav class="sticky top-3 z-40 max-w-4xl mx-auto px-4">
+        <div class="glass-pink rounded-full px-4 py-2.5 flex items-center justify-between shadow-lg">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl animate-bounce">🎀</span>
+                <span class="font-cursive text-pinky-600 text-lg sm:text-xl">İyi Ki Doğdun!</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-5 text-sm font-bold text-pinky-700">
+                <a href="#fotografimiz" class="hover:text-pinky-500 transition">Fotoğrafımız</a>
+                <a href="#mektup" class="hover:text-pinky-500 transition">Sana Mektup</a>
+                <a href="#sevgi-kavanozu" class="hover:text-pinky-500 transition">Sevgi Sözleri</a>
+                <a href="#oyunlar" class="hover:text-pinky-500 transition">Minik Oyunlar</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Müzik Kutusu Butonu -->
+                <button id="music-toggle" onclick="toggleMusicBox()" class="bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                    <i id="music-icon" class="fas fa-music"></i>
+                    <span id="music-text">Müzik Çal</span>
+                </button>
+                <!-- Konfeti Butonu -->
+                <button onclick="fireMegaConfetti()" class="bg-gradient-to-r from-pinky-400 to-pinky-600 hover:from-pinky-500 hover:to-pinky-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition shadow-md active:scale-95">
+                    🎉 Kutla!
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ANA İÇERİK -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-8 pb-20 space-y-16">
+
+        <!-- 1. BÖLÜM: İLK OLARAK ONUNLA RESMİMİZ VE KARŞILAMA -->
+        <section id="fotografimiz" class="text-center pt-4">
+            <div class="inline-block bg-white/90 border-2 border-pinky-200 text-pinky-600 px-4 py-1.5 rounded-full text-sm font-bold mb-4 shadow-sm">
+                ✨ Bugün Dünyanın En Özel Günü ✨
+            </div>
+
+            <!-- Başlık -->
+            <h1 class="font-cursive text-4xl sm:text-6xl text-pinky-600 drop-shadow-sm mb-3 leading-tight">
+                İyi Ki Doğdun Canım Hurişim!
+            </h1>
+            <p class="text-base sm:text-lg text-pinky-700/90 max-w-xl mx-auto font-medium mb-8">
+                Hayatıma neşe, sevgi ve güzellik katan biricik Hurişim... Senin için hazırladığım bu küçük pembiş dünyaya hoş geldin! 💕
+            </p>
+
+            <!-- Polaroid Fotoğraf Çerçevesi -->
+            <div class="relative max-w-sm sm:max-w-md mx-auto">
+                <div class="washi-tape"></div>
+                <div class="polaroid-card relative">
+                    <!-- Kalp Süslemeleri -->
+                    <span class="absolute -top-4 -left-4 text-3xl animate-gentle-bounce">💖</span>
+                    <span class="absolute -top-4 -right-4 text-3xl animate-gentle-bounce" style="animation-delay: 0.5s;">🌸</span>
+                    <span class="absolute -bottom-4 -right-3 text-3xl animate-gentle-bounce" style="animation-delay: 1s;">🧸</span>
+
+                    <!-- Fotoğraf Alanı -->
+                    <div class="relative w-full aspect-[4/4] rounded-2xl overflow-hidden bg-pinky-50 border-2 border-pinky-100 flex items-center justify-center group">
+                        <img id="aunt-photo"
+                             src="bizim-fotografimiz.jpg"
+                             onerror="handleImageFallback(this)"
+                             alt="Canım Hurişimle Fotoğrafımız"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+
+                        <!-- Fotoğraf Seçme / Değiştirme Butonu (Canlı Önizleme İçin) -->
+                        <label for="photo-upload" class="absolute bottom-3 right-3 bg-white/90 hover:bg-white text-pinky-600 font-bold text-xs px-3 py-2 rounded-full shadow-md cursor-pointer transition flex items-center gap-1.5 border border-pinky-200">
+                            <i class="fas fa-camera"></i>
+                            <span>Fotoğrafımızı Seç</span>
+                        </label>
+                        <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="previewPhoto(event)">
+                    </div>
+
+                    <!-- Polaroid Alt Yazısı -->
+                    <div class="mt-4 text-center">
+                        <p class="font-handwriting text-3xl text-pinky-600 font-bold">
+                            En Güzel Anılarımız & Sen 💞
+                        </p>
+                        <p class="text-xs text-pinky-400 font-semibold mt-1">
+                            Seninle her an bir masal gibi...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BÖLÜM: SANA ÖZEL DOĞUM GÜNÜ MEKTUBU (AÇILIR ZARF) -->
+        <section id="mektup" class="max-w-2xl mx-auto">
+            <div class="glass-pink rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="text-4xl mb-2">💌</div>
+                <h2 class="font-cursive text-3xl text-pinky-600 mb-2">Sana Küçük Bir Mektubum Var</h2>
+                <p class="text-sm text-pinky-500 font-semibold mb-6">Zarfın üzerine dokun ve kalbimden geçenleri oku...</p>
+
+                <!-- Etkileşimli Zarf Kutusu -->
+                <div id="envelope-box" onclick="toggleLetter()" class="cursor-pointer max-w-md mx-auto bg-gradient-to-b from-pinky-100 to-pinky-200 rounded-2xl p-6 border-2 border-pinky-300 shadow-md transition hover:shadow-lg relative">
+                    <div id="letter-closed-view" class="py-6">
+                        <div class="w-16 h-16 bg-pinky-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl shadow-md animate-pulse">
+                            💖
+                        </div>
+                        <p class="font-bold text-pinky-700 mt-3">Mektubu Açmak İçin Tıkla ✨</p>
+                    </div>
+
+                    <div id="letter-open-view" class="hidden text-left bg-white/95 rounded-xl p-6 border border-pinky-200 shadow-inner space-y-4">
+                        <p class="font-handwriting text-2xl text-pinky-600 font-bold">Canım Benim, Biricik Hurişim,</p>
+                        <p class="text-pinky-800 leading-relaxed text-sm sm:text-base font-medium">
+                            İyi ki doğdun, iyi ki varsın ve iyi ki hayatımdasın! Her gülüşümde, her heyecanımda yanımda olduğun, bana hem arkadaş hem sırdaş hem de en güzel örnek olduğun için sana ne kadar teşekkür etsem az.
+                        </p>
+                        <p class="text-pinky-800 leading-relaxed text-sm sm:text-base font-medium">
+                            Senin o sıcacık kalbin, neşen ve sevgin etrafındaki herkesi güzelleştiriyor. Yeni yaşında yüzünden gülücükler, kalbinden huzur, hayatından mucizeler hiç eksik olmasın. Seni kelimelere sığmayacak kadar çok seviyorum!
+                        </p>
+                        <p class="font-handwriting text-2xl text-pinky-600 font-bold text-right">
+                            Seni Çok Seven Canın Zülalin 💕
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BÖLÜM: SEVGİ KAVANOZU (ONU SEVDİĞİM SÖZCÜKLER) -->
+        <section id="sevgi-kavanozu" class="space-y-6">
+            <div class="text-center">
+                <span class="text-3xl">🍓</span>
+                <h2 class="font-cursive text-3xl sm:text-4xl text-pinky-600 mt-1">Seni Neden Çok Seviyorum?</h2>
+                <p class="text-sm sm:text-base text-pinky-600/80 font-medium mt-1">
+                    Kalplere dokun ve seninle ilgili en sevdiğim şeyleri keşfet!
+                </p>
+            </div>
+
+            <!-- Sevgi Kartları Grid (4 Özel Kart) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Kartlar JS ile oluşturulacak -->
+                <div id="love-cards-container" class="contents"></div>
+            </div>
+
+            <!-- Rastgele Sevgi Sözü Çekme Kavanozu -->
+            <div class="glass-pink rounded-3xl p-6 text-center max-w-xl mx-auto mt-6">
+                <h3 class="font-bold text-lg text-pinky-700 mb-2">🍯 Tatlı Sevgi Kavanozu</h3>
+                <p id="jar-quote" class="font-handwriting text-2xl sm:text-3xl text-pinky-600 min-h-[3.5rem] flex items-center justify-center px-4 py-2 bg-pinky-50 rounded-2xl border border-pinky-200 mb-4">
+                    "Sen dünyanın en tatlı, en enerjik ve en kalbi güzel Huriş'isin! 💖"
+                </p>
+                <button onclick="pullLoveNote()" class="bg-pinky-500 hover:bg-pinky-600 text-white font-bold px-6 py-2.5 rounded-full shadow-md transition transform active:scale-95">
+                    ✨ Kavanozdan Yeni Bir Söz Çek ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. BÖLÜM: MİNİK DOĞUM GÜNÜ OYUNLARI -->
+        <section id="oyunlar" class="space-y-8">
+            <div class="text-center">
+                <span class="text-3xl">🎮</span>
+                <h2 class="font-cursive text-3xl sm:text-4xl text-pinky-600 mt-1">Senin İçin Minik Oyunlar</h2>
+                <p class="text-sm sm:text-base text-pinky-600/80 font-medium mt-1">
+                    Doğum gününe özel hazırladığım 3 tatlı mini oyun!
+                </p>
+            </div>
+
+            <!-- OYUN 1: PASTA MUMLARINI ÜFLE -->
+            <div class="glass-pink rounded-3xl p-6 sm:p-8 text-center">
+                <h3 class="font-cursive text-2xl sm:text-3xl text-pinky-600 mb-2">🎂 Oyun 1: Dilek Tut ve Mumları Üfle!</h3>
+                <p id="cake-status" class="text-sm text-pinky-600 font-semibold mb-6">
+                    Gözlerini kapat, güzel bir dilek tut ve söndürmek için mum alevlerinin üzerine tıkla! ✨
+                </p>
+
+                <!-- Sevimli Doğum Günü Pastası -->
+                <div class="relative max-w-xs mx-auto pt-10 pb-4 select-none">
+                    <!-- Mumlar -->
+                    <div class="flex justify-center gap-6 mb-1 relative z-10">
+                        <!-- Mum 1 -->
+                        <div class="flex flex-col items-center relative">
+                            <div id="smoke-0" class="smoke"></div>
+                            <div id="flame-0" onclick="blowCandle(0)" class="flame mb-1" title="Üflemek için tıkla!"></div>
+                            <div class="w-3 h-10 bg-gradient-to-b from-pink-300 to-pink-500 rounded-t-md border border-white"></div>
+                        </div>
+                        <!-- Mum 2 -->
+                        <div class="flex flex-col items-center relative">
+                            <div id="smoke-1" class="smoke"></div>
+                            <div id="flame-1" onclick="blowCandle(1)" class="flame mb-1" title="Üflemek için tıkla!"></div>
+                            <div class="w-3 h-12 bg-gradient-to-b from-purple-300 to-pink-500 rounded-t-md border border-white"></div>
+                        </div>
+                        <!-- Mum 3 -->
+                        <div class="flex flex-col items-center relative">
+                            <div id="smoke-2" class="smoke"></div>
+                            <div id="flame-2" onclick="blowCandle(2)" class="flame mb-1" title="Üflemek için tıkla!"></div>
+                            <div class="w-3 h-10 bg-gradient-to-b from-pink-300 to-pink-500 rounded-t-md border border-white"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pasta Üst Kat -->
+                    <div class="w-44 h-14 bg-gradient-to-r from-pinky-200 via-pinky-100 to-pinky-200 mx-auto rounded-t-2xl border-b-4 border-pinky-300 relative flex items-center justify-around px-3 shadow-sm">
+                        <span class="text-xs">🍓</span>
+                        <span class="text-xs">💖</span>
+                        <span class="text-xs">🍓</span>
+                    </div>
+                    <!-- Pasta Alt Kat -->
+                    <div class="w-60 h-16 bg-gradient-to-r from-pinky-400 via-pinky-300 to-pinky-400 mx-auto rounded-t-xl rounded-b-lg relative flex items-center justify-center shadow-md">
+                        <span class="font-cursive text-white text-lg drop-shadow">İyi Ki Doğdun!</span>
+                    </div>
+                    <!-- Pasta Tabağı -->
+                    <div class="w-72 h-3 bg-white rounded-full mx-auto shadow-md border border-pinky-200"></div>
+                </div>
+
+                <button id="relight-btn" onclick="relightCandles()" class="hidden mt-4 bg-pinky-100 hover:bg-pinky-200 text-pinky-700 font-bold text-xs px-4 py-2 rounded-full transition">
+                    🔥 Mumları Tekrar Yak
+                </button>
+            </div>
+
+            <!-- OYUN 2: KALPLERİ YAKALA (MINI ARCADE) -->
+            <div class="glass-pink rounded-3xl p-6 sm:p-8 text-center">
+                <h3 class="font-cursive text-2xl sm:text-3xl text-pinky-600 mb-1">🧺 Oyun 2: Sevgi Kalplerini Yakala!</h3>
+                <p class="text-sm text-pinky-600 font-semibold mb-4">
+                    20 saniye içinde sepeti sağa-sola hareket ettirerek düşen kalpleri ve pastaları topla!
+                </p>
+
+                <!-- Skor & Süre Paneli -->
+                <div class="flex justify-center gap-6 mb-3 text-sm font-bold">
+                    <div class="bg-pinky-100 text-pinky-700 px-4 py-1.5 rounded-full">
+                        💖 Sevgi Puanı: <span id="game-score">0</span>
+                    </div>
+                    <div class="bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full">
+                        ⏱️ Süre: <span id="game-timer">20</span>s
+                    </div>
+                </div>
+
+                <!-- Oyun Alanı -->
+                <div class="relative max-w-md mx-auto rounded-2xl overflow-hidden border-4 border-pinky-200 bg-gradient-to-b from-pink-50 to-white shadow-inner">
+                    <canvas id="catch-canvas" class="w-full h-72 block touch-none cursor-pointer"></canvas>
+
+                    <!-- Başlangıç / Bitiş Ekranı -->
+                    <div id="game-overlay" class="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+                        <div class="text-4xl mb-2">🧸💕</div>
+                        <p id="game-overlay-msg" class="font-bold text-pinky-700 mb-4 max-w-xs">
+                            Parmağınla veya farenle sepeti kaydır, tüm sevgi puanlarını topla!
+                        </p>
+                        <button onclick="startCatchGame()" class="bg-gradient-to-r from-pinky-400 to-pinky-600 hover:from-pinky-500 hover:to-pinky-700 text-white font-bold px-6 py-2.5 rounded-full shadow-lg transition transform active:scale-95">
+                            Oyunu Başlat 🌸
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OYUN 3: SEVGİ & İLTİFAT ÇARKI -->
+            <div class="glass-pink rounded-3xl p-6 sm:p-8 text-center">
+                <h3 class="font-cursive text-2xl sm:text-3xl text-pinky-600 mb-1">🎡 Oyun 3: Hurişim İçin Sevgi Çarkı</h3>
+                <p class="text-sm text-pinky-600 font-semibold mb-6">
+                    Çarkı çevir, bugüne özel sıcacık doğum günü mesajını yakala!
+                </p>
+
+                <div class="relative w-44 h-44 mx-auto mb-5 flex items-center justify-center">
+                    <div id="love-wheel" class="w-full h-full rounded-full border-4 border-pinky-300 bg-gradient-to-tr from-pinky-200 via-pink-50 to-purple-200 shadow-lg flex items-center justify-center transition-transform duration-1000 ease-out">
+                        <span class="text-5xl">💖</span>
+                    </div>
+                    <div class="absolute -top-3 text-2xl">🔻</div>
+                </div>
+
+                <button onclick="spinLoveWheel()" class="bg-gradient-to-r from-pinky-400 to-pinky-600 hover:from-pinky-500 hover:to-pinky-700 text-white font-bold px-6 py-2.5 rounded-full shadow-md transition transform active:scale-95">
+                    ✨ Çarkı Çevir ✨
+                </button>
+
+                <div id="wheel-result" class="hidden mt-5 max-w-md mx-auto bg-pinky-50 border-2 border-pinky-200 rounded-2xl p-4 shadow-sm">
+                    <p id="wheel-text" class="font-handwriting text-2xl sm:text-3xl text-pinky-600 font-bold"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer class="relative z-10 text-center py-8 px-4 border-t border-pinky-200/70 bg-white/50 backdrop-blur-sm">
+        <p class="font-cursive text-2xl text-pinky-600 mb-1">İyi Ki Doğdun Canım Hurişim 💖</p>
+        <p class="text-xs sm:text-sm text-pinky-500 font-semibold">
+            Senin için sevgiyle hazırlandı 🌸✨
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT ETKİLEŞİMLERİ -->
+    <script>
+        // 1. ARKA PLAN UÇUŞAN KALPLER OLUŞTURMA
+        function createFloatingItems() {
+            const container = document.getElementById('floating-bg');
+            const icons = ['💖', '🌸', '✨', '💕', '🎀', '🌷', '🍓'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 16 + 14) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // 2. FOTOĞRAF YÜKLEME VE FALLBACK
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('aunt-photo').src = e.target.result;
+                fireMegaConfetti();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageFallback(img) {
+            // Eğer "bizim-fotografimiz.jpg" henüz klasöre eklenmediyse şık bir yer tutucu gösterir
+            img.onerror = null;
+            img.src = "https://placehold.co/600x600/ffdeeb/d6336c?text=Can%C4%B1m+Huri%C5%9Fimle%0AFoto%C4%9Fraf%C4%B1m%C4%B1z+%F0%9F%92%96";
+        }
+
+        // 3. KONFETİ EFEKTİ
+        function fireMegaConfetti() {
+            confetti({
+                particleCount: 90,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#f06595', '#faa2c1', '#ffdeeb', '#ffd43b', '#e599f7']
+            });
+        }
+
+        // 4. ZARF / MEKTUP AÇMA-KAPAMA
+        let isLetterOpen = false;
+        function toggleLetter() {
+            isLetterOpen = !isLetterOpen;
+            const closedView = document.getElementById('letter-closed-view');
+            const openView = document.getElementById('letter-open-view');
+            if (isLetterOpen) {
+                closedView.classList.add('hidden');
+                openView.classList.remove('hidden');
+                confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+            } else {
+                closedView.classList.remove('hidden');
+                openView.classList.add('hidden');
+            }
+        }
+
+        // 5. SEVGİ KARTLARI VE KAVANOZ SÖZLERİ
+        const loveReasons = [
+            {
+                icon: "⚡",
+                title: "Bitmeyen Enerjin",
+                desc: "Sevinçten bacağını kaldırdığın o efsane anlar bile enerjine hayran bırakıyor! Neşen ve coşkunla bulunduğun her ortama ışık saçıyorsun."
+            },
+            {
+                icon: "🤗",
+                title: "Şefkatli Kalbin",
+                desc: "Kibrit videosuna ağlamasan da dünyanın en yumuşak ve şefkatli kalbi sende! Her zaman sevgi dolu, sıcacık ve anlayışlısın."
+            },
+            {
+                icon: "🌷",
+                title: "Zarafetin ve Güzelliğin",
+                desc: "Bir bakan bir daha dönüp bakıyor! Hem kalbinin güzelliği hem de zarafetinle her zaman göz kamaştırıyorsun."
+            },
+            {
+                icon: "☎️",
+                title: "Sonsuz Sabrın",
+                desc: "Sabahları çok uykun gelse de üşenmeden telefonlarımı açman... Dünyanın en sabırlı, en fedakâr ve en tatlı Huriş'isin!"
+            }
+        ];
+
+        const jarQuotes = [
+            "Sen dünyanın en tatlı, en enerjik ve en kalbi güzel Huriş'isin! 💖",
+            "Varlığın bile yüzümü güldürmeye yetiyor, iyi ki varsın canım Hurişim! 🌸",
+            "Sabah uykulu sesinle bile telefonumu açman dünyanın en güzel şeyi ☎️💕",
+            "Sevinçten bacağını kaldırdığın o neşeli hallerin hiç eksilmesin ✨",
+            "Bir bakanın bir daha dönüp baktığı güzelliğinle yeni yaşın ışıl ışıl olsun 👑💗",
+            "Kibrit videosuna ağlamasan da pamuk gibi kalbine hayranım 🧸🎀"
+        ];
+
+        function renderLoveCards() {
+            const container = document.getElementById('love-cards-container');
+            container.innerHTML = loveReasons.map(item => `
+                <div onclick="this.classList.toggle('scale-105'); confetti({particleCount: 15, spread: 40});"
+                     class="glass-pink rounded-2xl p-6 text-center cursor-pointer transition duration-300 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-center">
+                    <div class="text-4xl mb-2">${item.icon}</div>
+                    <h3 class="font-bold text-pinky-700 text-lg mb-2">${item.title}</h3>
+                    <p class="text-sm text-pinky-800/85 leading-relaxed font-medium">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function pullLoveNote() {
+            const quoteEl = document.getElementById('jar-quote');
+            const randomQuote = jarQuotes[Math.floor(Math.random() * jarQuotes.length)];
+            quoteEl.style.opacity = 0;
+            setTimeout(() => {
+                quoteEl.textContent = `"${randomQuote}"`;
+                quoteEl.style.opacity = 1;
+            }, 150);
+            confetti({ particleCount: 25, spread: 50, origin: { y: 0.75 } });
+        }
+
+        // 6. OYUN 1: PASTA MUMLARI
+        let candlesBlown = [false, false, false];
+        function blowCandle(index) {
+            if (candlesBlown[index]) return;
+            candlesBlown[index] = true;
+            document.getElementById(`flame-${index}`).classList.add('out');
+            const smoke = document.getElementById(`smoke-${index}`);
+            smoke.classList.remove('puff');
+            void smoke.offsetWidth;
+            smoke.classList.add('puff');
+
+            if (candlesBlown.every(Boolean)) {
+                document.getElementById('cake-status').innerHTML =
+                    "🎉 <strong>Harika! Tüm dileklerin gerçek olsun canım Hurişim! İyi ki doğdun!</strong> 🎉";
+                document.getElementById('relight-btn').classList.remove('hidden');
+                fireMegaConfetti();
+            }
+        }
+
+        function relightCandles() {
+            candlesBlown = [false, false, false];
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`flame-${i}`).classList.remove('out');
+            }
+            document.getElementById('cake-status').textContent =
+                "Gözlerini kapat, güzel bir dilek tut ve söndürmek için mum alevlerinin üzerine tıkla! ✨";
+            document.getElementById('relight-btn').classList.add('hidden');
+        }
+
+        // 7. OYUN 2: KALPLERİ YAKALA MINI OYUNU
+        const canvas = document.getElementById('catch-canvas');
+        const ctx = canvas.getContext('2d');
+        let gameActive = false;
+        let score = 0;
+        let timeLeft = 20;
+        let basketX = 0.5; // 0 to 1 normalized
+        let fallingItems = [];
+        let gameInterval, timerInterval, animFrame;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function updateBasketPos(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const relX = (clientX - rect.left) / rect.width;
+            basketX = Math.max(0.1, Math.min(0.9, relX));
+        }
+
+        canvas.addEventListener('mousemove', (e) => { if (gameActive) updateBasketPos(e.clientX); });
+        canvas.addEventListener('touchmove', (e) => {
+            if (gameActive && e.touches.length > 0) {
+                e.preventDefault();
+                updateBasketPos(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        function startCatchGame() {
+            resizeCanvas();
+            gameActive = true;
+            score = 0;
+            timeLeft = 20;
+            fallingItems = [];
+            document.getElementById('game-score').textContent = score;
+            document.getElementById('game-timer').textContent = timeLeft;
+            document.getElementById('game-overlay').classList.add('hidden');
+
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            cancelAnimationFrame(animFrame);
+
+            gameInterval = setInterval(() => {
+                const emojis = ['💖', '🧁', '🎁', '🌸', '🍓', '👑'];
+                fallingItems.push({
+                    x: Math.random() * 0.84 + 0.08,
+                    y: -20,
+                    speed: Math.random() * 2.2 + 2.2,
+                    emoji: emojis[Math.floor(Math.random() * emojis.length)]
+                });
+            }, 550);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('game-timer').textContent = timeLeft;
+                if (timeLeft <= 0) endCatchGame();
+            }, 1000);
+
+            gameLoop();
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const bx = basketX * canvas.width;
+            const by = canvas.height - 34;
+
+            // Sepeti çiz
+            ctx.font = "36px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("🧺", bx, by);
+
+            // Düşen objeler
+            ctx.font = "26px sans-serif";
+            for (let i = fallingItems.length - 1; i >= 0; i--) {
+                const item = fallingItems[i];
+                item.y += item.speed;
+                const ix = item.x * canvas.width;
+                ctx.fillText(item.emoji, ix, item.y);
+
+                // Yakalama kontrolü
+                if (Math.abs(ix - bx) < 34 && Math.abs(item.y - by) < 28) {
+                    score += 10;
+                    document.getElementById('game-score').textContent = score;
+                    fallingItems.splice(i, 1);
+                } else if (item.y > canvas.height + 20) {
+                    fallingItems.splice(i, 1);
+                }
+            }
+
+            animFrame = requestAnimationFrame(gameLoop);
+        }
+
+        function endCatchGame() {
+            gameActive = false;
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            cancelAnimationFrame(animFrame);
+
+            const overlay = document.getElementById('game-overlay');
+            const msg = document.getElementById('game-overlay-msg');
+            overlay.classList.remove('hidden');
+            msg.innerHTML = `Tebrikler Hurişim! Tam <strong>${score} Sevgi Puanı</strong> topladın! 💖<br><span class="text-xs text-pinky-500">Sen zaten kalbimizin şampiyonusun!</span>`;
+            fireMegaConfetti();
+        }
+
+        // 8. OYUN 3: SEVGİ & İLTİFAT ÇARKI
+        const wheelCompliments = [
+            "🌟 Yeni yaşında tüm hayallerin tek tek gerçek olsun canım Hurişim!",
+            "💖 Dünyanın en tatlı, en sabırlı ve en enerjik insanı iyi ki doğmuş!",
+            "🌸 Gülüşün hiç solmasın, her günün kahkahalarla geçsin!",
+            "✨ Zarafetin ve güzel kalbinle etrafına hep ışık saçmaya devam et!",
+            "🎂 İyi ki varsın, iyi ki hayatımdasın biricik Hurişim!"
+        ];
+        let currentRotation = 0;
+
+        function spinLoveWheel() {
+            const wheel = document.getElementById('love-wheel');
+            currentRotation += 720 + Math.floor(Math.random() * 360);
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                const resultBox = document.getElementById('wheel-result');
+                const textEl = document.getElementById('wheel-text');
+                textEl.textContent = wheelCompliments[Math.floor(Math.random() * wheelCompliments.length)];
+                resultBox.classList.remove('hidden');
+                confetti({ particleCount: 45, spread: 65, origin: { y: 0.8 } });
+            }, 950);
+        }
+
+        // 9. WEB AUDIO API İLE "İYİ Kİ DOĞDUN" MÜZİK KUTUSU (HARİCİ DOSYA GEREKTİRMEZ)
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicTimeout = null;
+
+        // "Happy Birthday" notaları (Frekans, Süre ms)
+        const melody = [
+            [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [349.23, 450], [329.63, 800],
+            [261.63, 300], [261.63, 150], [293.66, 450], [261.63, 450], [392.00, 450], [349.23, 800],
+            [261.63, 300], [261.63, 150], [523.25, 450], [440.00, 450], [349.23, 450], [329.63, 450], [293.66, 800],
+            [466.16, 300], [466.16, 150], [440.00, 450], [349.23, 450], [392.00, 450], [349.23, 900]
+        ];
+
+        function playNote(freq, duration) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine'; // Yumuşak müzik kutusu tonu
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration / 1000);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration / 1000);
+        }
+
+        function playMelodyStep(step = 0) {
+            if (!isPlayingMusic) return;
+            if (step >= melody.length) {
+                musicTimeout = setTimeout(() => playMelodyStep(0), 1200);
+                return;
+            }
+            const [freq, dur] = melody[step];
+            playNote(freq, dur);
+            musicTimeout = setTimeout(() => playMelodyStep(step + 1), dur + 60);
+        }
+
+        function toggleMusicBox() {
+            const btnText = document.getElementById('music-text');
+            const icon = document.getElementById('music-icon');
+            isPlayingMusic = !isPlayingMusic;
+
+            if (isPlayingMusic) {
+                btnText.textContent = "Durdur";
+                icon.className = "fas fa-pause";
+                playMelodyStep(0);
+            } else {
+                btnText.textContent = "Müzik Çal";
+                icon.className = "fas fa-music";
+                clearTimeout(musicTimeout);
+            }
+        }
+
+        // SAYFA YÜKLENDİĞİNDE BAŞLAT
+        window.onload = function() {
+            createFloatingItems();
+            renderLoveCards();
+            resizeCanvas();
+            setTimeout(() => fireMegaConfetti(), 600);
+        };
+    </script>
+</body>
+</html>
